@@ -1,0 +1,32 @@
+name: bootstrap-import
+on:
+  push:
+    paths:
+      - '.github/workflows/bootstrap.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    if: "${{ !contains(github.event.head_commit.message, '[skip ci]') }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Download and verify package
+        run: |
+          set -euo pipefail
+          curl -fL --retry 8 --retry-delay 15 --retry-all-errors --connect-timeout 30 -o /tmp/pkg.zip "https://aka.doubaocdn.com/s/lFqxWq8QQc"
+          echo "0b8692656bc0e367bbb41dd0390a97aba1fa09364e293018e4fdf2b054ef5ad5  /tmp/pkg.zip" | sha256sum -c -
+          mkdir -p /tmp/unpack
+          unzip -q /tmp/pkg.zip -d /tmp/unpack
+      - name: Sync files, remove bootstrap and push
+        run: |
+          set -euo pipefail
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          cp -a /tmp/unpack/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import verified reproducibility package [skip ci]"
+          git push origin HEAD:main
