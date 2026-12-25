@@ -1,0 +1,2 @@
+"max_rel_err_nat_C","max_rel_err_nat_U","ppp_chisq","T_obs","cov95_postpred_C","cov95_postpred_U","n_active_state_years","rhat_max","ess_min","draws","warmup","samples","thin","chains","ppp_nat4","cov_nat_y1","cov_nat_y2","cov_nat_y3","cov_nat_y4"
+0.000823577759303636,0.00137733381467549,0,3258.51245734059,0.6,0.416666666666667,120,1.00167332435813,5425.00263729055,14000,3000,3500,3,4,0.229,1,1,1,1
